@@ -1,0 +1,52 @@
+appId: com.photosync.app
+productName: PhotoSync
+copyright: Copyright © 2026 PhotoSync
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**/*
+  - node_modules/**/*
+
+extraResources:
+  - from: .env
+    to: .env
+    filter:
+      - .env
+
+asarUnpack:
+  - "node_modules/sharp/**/*"
+  - "node_modules/pg/**/*"
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  # icon: build/icon.ico  # Uncomment when icon file is added
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+
+mac:
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+  # icon: build/icon.icns  # Uncomment when icon file is added
+  category: public.app-category.photography
+  hardenedRuntime: true
+  gatekeeperAssess: false
+
+dmg:
+  artifactName: PhotoSync-${version}.${ext}
+
+publish:
+  provider: generic
+  url: https://updates.photosync.app
