@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Task Scheduler - Admin</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>PhotoAPI Task Scheduler</h1>
+    <nav>
+      <button data-tab="tasks" class="active">Tasks</button>
+      <button data-tab="schedules">Schedules</button>
+      <button data-tab="logs">Logs</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tab-tasks" class="tab active">
+      <div class="bar">
+        <h2>Tasks</h2>
+        <button id="new-task">+ New task</button>
+      </div>
+      <table id="tasks-table">
+        <thead>
+          <tr>
+            <th>ID</th><th>Name</th><th>Method</th><th>Endpoint</th>
+            <th>Auth</th><th>Async</th><th>Enabled</th><th>Email</th><th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="tab-schedules" class="tab">
+      <div class="bar">
+        <h2>Schedules</h2>
+        <button id="new-schedule">+ New schedule</button>
+      </div>
+      <table id="schedules-table">
+        <thead>
+          <tr>
+            <th>ID</th><th>Task</th><th>Type</th><th>Config</th>
+            <th>Enabled</th><th>Last run</th><th>Next run</th><th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="tab-logs" class="tab">
+      <div class="bar">
+        <h2>Execution Logs</h2>
+        <div>
+          <select id="filter-task"><option value="">All tasks</option></select>
+          <select id="filter-status">
+            <option value="">All statuses</option>
+            <option>success</option><option>error</option>
+            <option>timeout</option><option>running</option>
+          </select>
+          <button id="reload-logs">Reload</button>
+        </div>
+      </div>
+      <table id="logs-table">
+        <thead>
+          <tr>
+            <th>ID</th><th>Task</th><th>Status</th><th>HTTP</th>
+            <th>Affected</th><th>Duration</th><th>Started</th><th>Trigger</th><th>Error</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="modal-title">Edit</h3>
+      <form id="modal-form"></form>
+      <div class="modal-actions">
+        <button id="modal-cancel" type="button">Cancel</button>
+        <button id="modal-save" type="button">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
